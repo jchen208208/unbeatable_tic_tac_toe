@@ -32,7 +32,7 @@ def legal_mask(board):
     return result
 
 def load_data():
-    with open("positions.json", r) as f:
+    with open("positions.json", "r") as f:
         positions = json.load(f)
 
     inputs, targets, masks = [], [], []
