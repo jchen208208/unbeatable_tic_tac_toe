@@ -1,3 +1,6 @@
+import torch
+import json
+
 _OTHER = {'X': 'O', 'O': 'X'}
 
 def encode(board, turn):
@@ -27,3 +30,25 @@ def legal_mask(board):
         if board[i] != ' ':
             result[i] = False
     return result
+
+def load_data():
+    with open("positions.json", r) as f:
+        positions = json.load(f)
+
+    inputs, targets, masks = [], [], []
+    for p in positions:
+        inputs.append(encode(p["board"], p["turn"]))
+        targets.append(make_target(p["best"]))
+        masks.append(legal_mask(p["board"]))
+
+    X = torch.tensor(inputs, dtype=torch.float32)
+    T = torch.tensor(targets, dtype=torch.float32)
+    legal = torch.tensor(masks, dtype=torch.bool)
+    return X, T, legal
+
+if __name__ == "__main__":
+    X, T, legal = load_data()
+    print(X.shape, T.shape, legal.shape)
+    print(T.sum(dim=1).min(), T.sum(dim=1).max())
+    print(T[~legal].sum())
+    print(torch.unique(X, dim=0).shape[0])
