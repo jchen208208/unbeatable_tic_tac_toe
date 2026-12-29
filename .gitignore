@@ -3,3 +3,7 @@ tic_tac_toe_minimax
 
 # macOS
 .DS_Store
+
+# Python
+.venv/
+__pycache__/
