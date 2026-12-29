@@ -140,7 +140,7 @@ char check_win(char (&board)[9]) {
 }
 
 int minimax(char (&board)[9], char turn, int depth, int alpha, int beta) {
-    char winner  = check_win(board);
+    char winner = check_win(board);
 
     if (winner == computer) {
         return 10 - depth;
