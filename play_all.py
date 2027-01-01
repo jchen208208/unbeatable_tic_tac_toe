@@ -24,3 +24,15 @@ def play_all(net, board, turn, me):
                 board[i] = turn
                 play_all(net, board, _OTHER[turn], me)
                 board[i] = ' '
+
+if __name__ == "__main__":
+    import torch
+    from model import TicTacToeNet
+
+    net = TicTacToeNet()
+    net.load_state_dict(torch.load("model.pt", weights_only=True))
+
+    for me in ['X', 'O']:
+        results.update(win=0, draw=0, loss=0)
+        play_all(net, [' '] * 9, 'X', me)
+        print(me, results)
